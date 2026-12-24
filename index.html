@@ -4,9 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>د. وليد درّاج | العيادة الجراحية التجميلية</title>
-    <!-- خط عربي أنيق (Cairo) -->
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
-    <!-- مكتبة الأيقونات (Font Awesome) -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <style>
         :root {
@@ -14,7 +12,6 @@
             --gold-main: #d4af37;
             --gold-dark: #996515;
             --bg-dark: #070707;
-            --card-bg: #121212;
         }
 
         * {
@@ -79,10 +76,8 @@
             color: #d4af37;
             opacity: 0.9;
             margin-bottom: 25px;
-            letter-spacing: 0.5px;
         }
 
-        /* شريط التحميل بدون أرقام */
         .progress-container {
             width: 220px;
             height: 6px;
@@ -142,7 +137,6 @@
             background: linear-gradient(to bottom, #fff5c0, #d4af37, #a67c00);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
-            text-shadow: 0 2px 10px rgba(212, 175, 55, 0.2);
         }
 
         .clinic-subtitle {
@@ -151,13 +145,12 @@
             font-size: 15px;
             font-weight: 700;
             color: #e6c667;
-            letter-spacing: 0.5px;
             padding: 4px 16px;
             border-top: 1px solid rgba(212, 175, 55, 0.4);
             border-bottom: 1px solid rgba(212, 175, 55, 0.4);
         }
 
-        /* ================= الأزرار ثلاثية الأبعاد بنفس نمط الصورة ================= */
+        /* ================= الأزرار ثلاثية الأبعاد ================= */
         .links-wrapper {
             width: 100%;
             display: flex;
@@ -174,24 +167,24 @@
             height: 64px;
             border-radius: 40px;
             text-decoration: none;
+            border: none;
+            cursor: pointer;
             color: #fff;
             font-size: 20px;
             font-weight: 800;
             border: 2.5px solid #e6b84c;
-            box-shadow: 
+            box-shadow:
                 0 6px 15px rgba(0, 0, 0, 0.8),
                 0 0 12px rgba(212, 175, 55, 0.25),
                 inset 0 4px 8px rgba(255, 255, 255, 0.35),
                 inset 0 -5px 10px rgba(0, 0, 0, 0.45);
-            transition: transform 0.2s ease, box-shadow 0.2s ease;
-            overflow: visible;
+            transition: transform 0.2s ease;
         }
 
         .btn-3d:active {
             transform: scale(0.96);
         }
 
-        /* الدائرة البارزة للأيقونة على اليسار (أو اليمين) */
         .btn-icon {
             position: absolute;
             left: -4px;
@@ -204,14 +197,14 @@
             font-size: 30px;
             color: #fff;
             border: 3px solid #f0c85a;
-            box-shadow: 
+            box-shadow:
                 0 4px 12px rgba(0, 0, 0, 0.8),
                 inset 0 4px 8px rgba(255, 255, 255, 0.4),
                 inset 0 -4px 8px rgba(0, 0, 0, 0.5);
         }
 
         .btn-text {
-            margin-left: 35px; /* لإزاحة النص بعيداً عن الأيقونة */
+            margin-left: 35px;
             text-shadow: 0 2px 4px rgba(0, 0, 0, 0.6);
             display: flex;
             flex-direction: column;
@@ -226,8 +219,6 @@
             direction: ltr;
         }
 
-        /* ألوان الأزرار */
-        /* واتساب 1 و 2 */
         .bg-whatsapp {
             background: linear-gradient(180deg, #25d366 0%, #128c7e 60%, #075e54 100%);
         }
@@ -235,7 +226,6 @@
             background: radial-gradient(circle at 30% 30%, #48ef85, #128c7e);
         }
 
-        /* إنستغرام */
         .bg-instagram {
             background: linear-gradient(90deg, #f58529 0%, #dd2a7b 50%, #8134af 100%);
         }
@@ -243,7 +233,6 @@
             background: radial-gradient(circle at 30% 30%, #feda75, #d62976, #962fbf);
         }
 
-        /* فيسبوك */
         .bg-facebook {
             background: linear-gradient(180deg, #1877f2 0%, #0e52ad 65%, #083066 100%);
         }
@@ -251,7 +240,6 @@
             background: radial-gradient(circle at 30% 30%, #4293ff, #0a3d82);
         }
 
-        /* يوتيوب */
         .bg-youtube {
             background: linear-gradient(180deg, #ff1a1a 0%, #cc0000 65%, #800000 100%);
         }
@@ -259,7 +247,6 @@
             background: radial-gradient(circle at 30% 30%, #ff4d4d, #990000);
         }
 
-        /* تيك توك */
         .bg-tiktok {
             background: linear-gradient(180deg, #2b2b2b 0%, #141414 60%, #000000 100%);
         }
@@ -268,7 +255,6 @@
             text-shadow: -2px -2px 0 #25f4ee, 2px 2px 0 #fe2c55;
         }
 
-        /* سناب شات */
         .bg-snapchat {
             background: linear-gradient(180deg, #fffc00 0%, #e6c200 65%, #b39200 100%);
             color: #111;
@@ -282,71 +268,104 @@
             color: #000;
         }
 
-        /* ================= قسم شام كاش ================= */
-        .payment-section {
-            margin-top: 35px;
-            width: 100%;
-            background: linear-gradient(145deg, #1a1509, #0c0c0c);
-            border: 2px solid var(--gold-main);
-            border-radius: 25px;
+        /* زر شام كاش بنفس النمط الذهبي البارز */
+        .bg-shamcash {
+            background: linear-gradient(180deg, #e6c25a 0%, #b8860b 65%, #7a5604 100%);
+            color: #111;
+        }
+        .bg-shamcash .btn-text {
+            text-shadow: none;
+            color: #000;
+        }
+        .bg-shamcash .btn-icon {
+            background: radial-gradient(circle at 30% 30%, #fff0a8, #c59b27);
+            color: #000;
+        }
+
+        /* ================= نافذة باركود شام كاش المنبثقة ================= */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.82);
+            backdrop-filter: blur(6px);
+            z-index: 10000;
+            display: none;
+            align-items: center;
+            justify-content: center;
             padding: 20px;
-            text-align: center;
-            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.7), 0 0 15px rgba(212, 175, 55, 0.15);
         }
 
-        .payment-title {
-            font-size: 19px;
-            font-weight: 800;
-            color: var(--gold-light);
-            margin-bottom: 15px;
+        .modal-overlay.show {
             display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
         }
 
-        .shamcash-box {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 15px;
-        }
-
-        .qr-img {
-            width: 135px;
-            height: auto;
-            border-radius: 14px;
+        .modal-card {
+            position: relative;
+            width: 100%;
+            max-width: 360px;
+            background: linear-gradient(145deg, #1b1507, #0c0c0c);
             border: 2px solid var(--gold-main);
-            background: #fff;
-            padding: 4px;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.6);
+            border-radius: 26px;
+            padding: 26px 20px 22px;
+            text-align: center;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.9), 0 0 25px rgba(212, 175, 55, 0.3);
+            animation: popIn 0.22s ease-out;
         }
 
-        .download-btn {
-            flex: 1;
+        @keyframes popIn {
+            from { transform: scale(0.9); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border: 1.5px solid var(--gold-main);
+            background: rgba(212, 175, 55, 0.12);
+            color: var(--gold-light);
+            font-size: 18px;
+            cursor: pointer;
             display: flex;
-            flex-direction: column;
             align-items: center;
             justify-content: center;
-            gap: 8px;
+        }
+
+        .modal-title {
+            font-size: 20px;
+            font-weight: 900;
+            color: var(--gold-light);
+            margin-bottom: 16px;
+        }
+
+        .modal-qr {
+            width: 225px;
+            max-width: 100%;
+            border-radius: 16px;
+            background: #fff;
+            padding: 6px;
+            border: 2px solid var(--gold-main);
+            margin-bottom: 18px;
+        }
+
+        .modal-download-btn {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
             background: linear-gradient(180deg, #e6c25a 0%, #b8860b 100%);
             color: #000;
             text-decoration: none;
-            font-size: 16px;
+            font-size: 17px;
             font-weight: 800;
-            padding: 16px 12px;
+            padding: 13px 16px;
             border-radius: 18px;
             border: 1.5px solid #fff3b0;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5), inset 0 2px 4px rgba(255, 255, 255, 0.5);
-            transition: transform 0.2s ease;
-        }
-
-        .download-btn i {
-            font-size: 24px;
-        }
-
-        .download-btn:active {
-            transform: scale(0.95);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
         }
 
         .footer-note {
@@ -355,7 +374,6 @@
             font-weight: 700;
             color: #d4af37;
             opacity: 0.85;
-            letter-spacing: 0.5px;
         }
     </style>
 </head>
@@ -427,32 +445,51 @@
                 <div class="btn-icon"><i class="fab fa-snapchat"></i></div>
                 <span class="btn-text">سناب شات</span>
             </a>
-        </div>
 
-        <!-- قسم الدفع عن طريق شام كاش -->
-        <div class="payment-section">
-            <div class="payment-title">
-                <i class="fas fa-wallet"></i>
-                <span>الدفع عن طريق شام كاش</span>
-            </div>
-            <div class="shamcash-box">
-                <img src="qr3.jpg" alt="باركود شام كاش" class="qr-img">
-                <a href="qr3.jpg" download="ShamCash_Dr_Waleed_Darraj.jpg" class="download-btn">
-                    <i class="fas fa-download"></i>
-                    <span>تنزيل الصورة</span>
-                </a>
-            </div>
+            <!-- زر شام كاش -->
+            <button type="button" onclick="openShamCashModal()" class="btn-3d bg-shamcash">
+                <div class="btn-icon"><i class="fas fa-wallet"></i></div>
+                <span class="btn-text">شام كاش</span>
+            </button>
         </div>
 
         <div class="footer-note">للتواصل والحجز والاستفسارات</div>
     </div>
 
-    <!-- كود إخفاء شاشة الترحيب بعد 1.5 ثانية -->
+    <!-- نافذة باركود شام كاش -->
+    <div id="shamcash-modal" class="modal-overlay" onclick="closeOnBackdrop(event)">
+        <div class="modal-card">
+            <button type="button" class="close-modal" onclick="closeShamCashModal()" aria-label="إغلاق">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="modal-title">الدفع عن طريق شام كاش</div>
+            <img src="qr3.jpg" alt="باركود شام كاش" class="modal-qr">
+            <a href="qr3.jpg" download="qr3.jpg" class="modal-download-btn">
+                <i class="fas fa-download"></i>
+                <span>تنزيل الصورة</span>
+            </a>
+        </div>
+    </div>
+
     <script>
         setTimeout(() => {
             const splash = document.getElementById('splash-screen');
             splash.classList.add('hide');
         }, 1500);
+
+        function openShamCashModal() {
+            document.getElementById('shamcash-modal').classList.add('show');
+        }
+
+        function closeShamCashModal() {
+            document.getElementById('shamcash-modal').classList.remove('show');
+        }
+
+        function closeOnBackdrop(event) {
+            if (event.target.id === 'shamcash-modal') {
+                closeShamCashModal();
+            }
+        }
     </script>
 </body>
 </html>
