@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>د. وليد درّاج | العيادة الجراحية التجميلية</title>
+    <!-- خط عربي أنيق (Cairo) -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <!-- مكتبة الأيقونات (Font Awesome) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --gold-light: #ffe082;
+            --gold-main: #d4af37;
+            --gold-dark: #996515;
+            --bg-dark: #070707;
+            --card-bg: #121212;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Cairo', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            background-image: radial-gradient(circle at top center, #241b08 0%, #050505 70%);
+            color: #ffffff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            overflow-x: hidden;
+        }
+
+        /* ================= شاشة الترحيب (1.5 ثانية) ================= */
+        #splash-screen {
+            position: fixed;
+            inset: 0;
+            background: radial-gradient(circle at center, #1c1506 0%, #000000 100%);
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 0.4s ease, visibility 0.4s ease;
+        }
+
+        #splash-screen.hide {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .splash-logo {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--gold-main);
+            box-shadow: 0 0 30px rgba(212, 175, 55, 0.5);
+            margin-bottom: 20px;
+            animation: pulseGlow 1.5s infinite alternate;
+        }
+
+        .splash-title {
+            font-size: 28px;
+            font-weight: 900;
+            background: linear-gradient(to bottom, #fff3b0, #d4af37, #aa7c11);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 5px;
+        }
+
+        .splash-subtitle {
+            font-size: 15px;
+            color: #d4af37;
+            opacity: 0.9;
+            margin-bottom: 25px;
+            letter-spacing: 0.5px;
+        }
+
+        /* شريط التحميل بدون أرقام */
+        .progress-container {
+            width: 220px;
+            height: 6px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            overflow: hidden;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+        }
+
+        .progress-bar {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #996515, #ffe082, #d4af37);
+            box-shadow: 0 0 10px #d4af37;
+            border-radius: 10px;
+            animation: loadProgress 1.5s linear forwards;
+        }
+
+        @keyframes loadProgress {
+            0% { width: 0%; }
+            100% { width: 100%; }
+        }
+
+        @keyframes pulseGlow {
+            from { box-shadow: 0 0 15px rgba(212, 175, 55, 0.3); }
+            to { box-shadow: 0 0 35px rgba(212, 175, 55, 0.8); }
+        }
+
+        /* ================= المحتوى الرئيسي ================= */
+        .container {
+            width: 100%;
+            max-width: 450px;
+            padding: 35px 20px 50px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .main-logo {
+            width: 115px;
+            height: 115px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--gold-main);
+            box-shadow: 0 0 25px rgba(212, 175, 55, 0.45);
+            margin-bottom: 12px;
+        }
+
+        .doc-name {
+            font-size: 27px;
+            font-weight: 900;
+            background: linear-gradient(to bottom, #fff5c0, #d4af37, #a67c00);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 2px 10px rgba(212, 175, 55, 0.2);
+        }
+
+        .clinic-subtitle {
+            display: inline-block;
+            margin-top: 6px;
+            font-size: 15px;
+            font-weight: 700;
+            color: #e6c667;
+            letter-spacing: 0.5px;
+            padding: 4px 16px;
+            border-top: 1px solid rgba(212, 175, 55, 0.4);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.4);
+        }
+
+        /* ================= الأزرار ثلاثية الأبعاد بنفس نمط الصورة ================= */
+        .links-wrapper {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        .btn-3d {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            height: 64px;
+            border-radius: 40px;
+            text-decoration: none;
+            color: #fff;
+            font-size: 20px;
+            font-weight: 800;
+            border: 2.5px solid #e6b84c;
+            box-shadow: 
+                0 6px 15px rgba(0, 0, 0, 0.8),
+                0 0 12px rgba(212, 175, 55, 0.25),
+                inset 0 4px 8px rgba(255, 255, 255, 0.35),
+                inset 0 -5px 10px rgba(0, 0, 0, 0.45);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            overflow: visible;
+        }
+
+        .btn-3d:active {
+            transform: scale(0.96);
+        }
+
+        /* الدائرة البارزة للأيقونة على اليسار (أو اليمين) */
+        .btn-icon {
+            position: absolute;
+            left: -4px;
+            width: 66px;
+            height: 66px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            color: #fff;
+            border: 3px solid #f0c85a;
+            box-shadow: 
+                0 4px 12px rgba(0, 0, 0, 0.8),
+                inset 0 4px 8px rgba(255, 255, 255, 0.4),
+                inset 0 -4px 8px rgba(0, 0, 0, 0.5);
+        }
+
+        .btn-text {
+            margin-left: 35px; /* لإزاحة النص بعيداً عن الأيقونة */
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.6);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            line-height: 1.2;
+        }
+
+        .btn-subtext {
+            font-size: 13px;
+            font-weight: 600;
+            opacity: 0.92;
+            direction: ltr;
+        }
+
+        /* ألوان الأزرار */
+        /* واتساب 1 و 2 */
+        .bg-whatsapp {
+            background: linear-gradient(180deg, #25d366 0%, #128c7e 60%, #075e54 100%);
+        }
+        .bg-whatsapp .btn-icon {
+            background: radial-gradient(circle at 30% 30%, #48ef85, #128c7e);
+        }
+
+        /* إنستغرام */
+        .bg-instagram {
+            background: linear-gradient(90deg, #f58529 0%, #dd2a7b 50%, #8134af 100%);
+        }
+        .bg-instagram .btn-icon {
+            background: radial-gradient(circle at 30% 30%, #feda75, #d62976, #962fbf);
+        }
+
+        /* فيسبوك */
+        .bg-facebook {
+            background: linear-gradient(180deg, #1877f2 0%, #0e52ad 65%, #083066 100%);
+        }
+        .bg-facebook .btn-icon {
+            background: radial-gradient(circle at 30% 30%, #4293ff, #0a3d82);
+        }
+
+        /* يوتيوب */
+        .bg-youtube {
+            background: linear-gradient(180deg, #ff1a1a 0%, #cc0000 65%, #800000 100%);
+        }
+        .bg-youtube .btn-icon {
+            background: radial-gradient(circle at 30% 30%, #ff4d4d, #990000);
+        }
+
+        /* تيك توك */
+        .bg-tiktok {
+            background: linear-gradient(180deg, #2b2b2b 0%, #141414 60%, #000000 100%);
+        }
+        .bg-tiktok .btn-icon {
+            background: radial-gradient(circle at 30% 30%, #3d3d3d, #050505);
+            text-shadow: -2px -2px 0 #25f4ee, 2px 2px 0 #fe2c55;
+        }
+
+        /* سناب شات */
+        .bg-snapchat {
+            background: linear-gradient(180deg, #fffc00 0%, #e6c200 65%, #b39200 100%);
+            color: #111;
+        }
+        .bg-snapchat .btn-text {
+            text-shadow: none;
+            color: #000;
+        }
+        .bg-snapchat .btn-icon {
+            background: radial-gradient(circle at 30% 30%, #fffc00, #d4af00);
+            color: #000;
+        }
+
+        /* ================= قسم شام كاش ================= */
+        .payment-section {
+            margin-top: 35px;
+            width: 100%;
+            background: linear-gradient(145deg, #1a1509, #0c0c0c);
+            border: 2px solid var(--gold-main);
+            border-radius: 25px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.7), 0 0 15px rgba(212, 175, 55, 0.15);
+        }
+
+        .payment-title {
+            font-size: 19px;
+            font-weight: 800;
+            color: var(--gold-light);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .shamcash-box {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+        }
+
+        .qr-img {
+            width: 135px;
+            height: auto;
+            border-radius: 14px;
+            border: 2px solid var(--gold-main);
+            background: #fff;
+            padding: 4px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.6);
+        }
+
+        .download-btn {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            background: linear-gradient(180deg, #e6c25a 0%, #b8860b 100%);
+            color: #000;
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: 800;
+            padding: 16px 12px;
+            border-radius: 18px;
+            border: 1.5px solid #fff3b0;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5), inset 0 2px 4px rgba(255, 255, 255, 0.5);
+            transition: transform 0.2s ease;
+        }
+
+        .download-btn i {
+            font-size: 24px;
+        }
+
+        .download-btn:active {
+            transform: scale(0.95);
+        }
+
+        .footer-note {
+            margin-top: 28px;
+            font-size: 14px;
+            font-weight: 700;
+            color: #d4af37;
+            opacity: 0.85;
+            letter-spacing: 0.5px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- شاشة الترحيب (ثانية ونصف) -->
+    <div id="splash-screen">
+        <img src="waleed.jpg" alt="شعار د. وليد درّاج" class="splash-logo">
+        <h1 class="splash-title">د. وليد درّاج</h1>
+        <p class="splash-subtitle">العيادة الجراحية التجميلية</p>
+        <div class="progress-container">
+            <div class="progress-bar"></div>
+        </div>
+    </div>
+
+    <!-- المحتوى الرئيسي -->
+    <div class="container">
+        <div class="header">
+            <img src="waleed.jpg" alt="شعار د. وليد درّاج" class="main-logo">
+            <h1 class="doc-name">د. وليد درّاج</h1>
+            <div class="clinic-subtitle">العيادة الجراحية التجميلية</div>
+        </div>
+
+        <div class="links-wrapper">
+            <!-- واتساب 1 -->
+            <a href="https://wa.me/963950030830?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D8%AF%D9%83%D8%AA%D9%88%D8%B1%20%D9%88%D9%84%D9%8A%D8%AF%20%D8%AF%D8%B1%D9%91%D8%A7%D8%AC%D8%8C%20%D8%A3%D9%88%D8%AF%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%A3%D9%88%20%D8%AD%D8%AC%D8%B2%20%D9%85%D9%88%D8%B9%D8%AF%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%B9%D9%8A%D8%A7%D8%AF%D8%A9%20%D8%A7%D9%84%D8%AC%D8%B1%D8%A7%D8%AD%D9%8A%D8%A9%20%D8%A7%D9%84%D8%AA%D8%AC%D9%85%D9%8A%D9%84%D9%8A%D8%A9." target="_blank" class="btn-3d bg-whatsapp">
+                <div class="btn-icon"><i class="fab fa-whatsapp"></i></div>
+                <div class="btn-text">
+                    <span>واتساب 1</span>
+                    <span class="btn-subtext">0950030830</span>
+                </div>
+            </a>
+
+            <!-- واتساب 2 -->
+            <a href="https://wa.me/963937226622?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D8%AF%D9%83%D8%AA%D9%88%D8%B1%20%D9%88%D9%84%D9%8A%D8%AF%20%D8%AF%D8%B1%D9%91%D8%A7%D8%AC%D8%8C%20%D8%A3%D9%88%D8%AF%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%A3%D9%88%20%D8%AD%D8%AC%D8%B2%20%D9%85%D9%88%D8%B9%D8%AF%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%B9%D9%8A%D8%A7%D8%AF%D8%A9%20%D8%A7%D9%84%D8%AC%D8%B1%D8%A7%D8%AD%D9%8A%D8%A9%20%D8%A7%D9%84%D8%AA%D8%AC%D9%85%D9%8A%D9%84%D9%8A%D8%A9." target="_blank" class="btn-3d bg-whatsapp">
+                <div class="btn-icon"><i class="fab fa-whatsapp"></i></div>
+                <div class="btn-text">
+                    <span>واتساب 2</span>
+                    <span class="btn-subtext">0937226622</span>
+                </div>
+            </a>
+
+            <!-- إنستغرام -->
+            <a href="https://www.instagram.com/dr_waleed_darraj" target="_blank" class="btn-3d bg-instagram">
+                <div class="btn-icon"><i class="fab fa-instagram"></i></div>
+                <span class="btn-text">إنستغرام</span>
+            </a>
+
+            <!-- فيسبوك -->
+            <a href="https://www.facebook.com/profile.php?id=61588519931988" target="_blank" class="btn-3d bg-facebook">
+                <div class="btn-icon"><i class="fab fa-facebook-f"></i></div>
+                <span class="btn-text">فيسبوك</span>
+            </a>
+
+            <!-- يوتيوب -->
+            <a href="https://youtube.com/@dr.waleed_darraj" target="_blank" class="btn-3d bg-youtube">
+                <div class="btn-icon"><i class="fab fa-youtube"></i></div>
+                <span class="btn-text">يوتيوب</span>
+            </a>
+
+            <!-- تيك توك -->
+            <a href="https://www.tiktok.com/@dewaleeddarraj?_r=1&_d=embd6i2768b0ch&sec_uid=MS4wLjABAAAAOig2Drg9j-ad4G84DG1CJXa43b4ULN6OtwmJsFgaUfVFAP5_blopU9Jx4GXDcDJs&share_author_id=7448689159596229650&sharer_language=ar&source=h5_m&u_code=ehkdk92i1fl352&timestamp=1797802349&user_id=7448689159596229650&sec_user_id=MS4wLjABAAAAOig2Drg9j-ad4G84DG1CJXa43b4ULN6OtwmJsFgaUfVFAP5_blopU9Jx4GXDcDJs&item_author_type=1&utm_source=copy&utm_campaign=client_share&utm_medium=android&share_iid=7690865163168368405&share_link_id=5c3ff269-e803-45dc-b2b7-18209f3fad9a&share_app_id=1233&ugbiz_name=ACCOUNT&ug_btm=b8727%2Cb7360&social_share_type=5&enable_checksum=1" target="_blank" class="btn-3d bg-tiktok">
+                <div class="btn-icon"><i class="fab fa-tiktok"></i></div>
+                <span class="btn-text">تيك توك</span>
+            </a>
+
+            <!-- سناب شات -->
+            <a href="https://www.snapchat.com/add/dr.waleed500" target="_blank" class="btn-3d bg-snapchat">
+                <div class="btn-icon"><i class="fab fa-snapchat"></i></div>
+                <span class="btn-text">سناب شات</span>
+            </a>
+        </div>
+
+        <!-- قسم الدفع عن طريق شام كاش -->
+        <div class="payment-section">
+            <div class="payment-title">
+                <i class="fas fa-wallet"></i>
+                <span>الدفع عن طريق شام كاش</span>
+            </div>
+            <div class="shamcash-box">
+                <img src="qr3.jpg" alt="باركود شام كاش" class="qr-img">
+                <a href="qr3.jpg" download="ShamCash_Dr_Waleed_Darraj.jpg" class="download-btn">
+                    <i class="fas fa-download"></i>
+                    <span>تنزيل الصورة</span>
+                </a>
+            </div>
+        </div>
+
+        <div class="footer-note">للتواصل والحجز والاستفسارات</div>
+    </div>
+
+    <!-- كود إخفاء شاشة الترحيب بعد 1.5 ثانية -->
+    <script>
+        setTimeout(() => {
+            const splash = document.getElementById('splash-screen');
+            splash.classList.add('hide');
+        }, 1500);
+    </script>
+</body>
+</html>
