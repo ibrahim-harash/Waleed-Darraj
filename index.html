@@ -182,7 +182,15 @@
                 0 0 12px rgba(212, 175, 55, 0.25),
                 inset 0 4px 8px rgba(255, 255, 255, 0.35),
                 inset 0 -5px 10px rgba(0, 0, 0, 0.45);
-            transition: transform 0.2s ease;
+            transition: transform 0.2s ease, box-shadow 0.25s ease;
+        }
+
+        .btn-3d:hover {
+            box-shadow:
+                0 8px 20px rgba(0, 0, 0, 0.85),
+                0 0 18px rgba(255, 224, 130, 0.35),
+                inset 0 4px 8px rgba(255, 255, 255, 0.42),
+                inset 0 -5px 10px rgba(0, 0, 0, 0.45);
         }
 
         .btn-3d:active {
@@ -270,6 +278,17 @@
         .bg-snapchat .btn-icon {
             background: radial-gradient(circle at 30% 30%, #fffc00, #d4af00);
             color: #000;
+        }
+
+        /* زر الموقع الفخم (أزرق ملكي/زمردي مع لمسة ذهبية) */
+        .bg-location {
+            background: linear-gradient(180deg, #2b6cb0 0%, #1a365d 62%, #0d1b2a 100%);
+            color: #fff;
+            border-color: #f0c85a;
+        }
+        .bg-location .btn-icon {
+            background: radial-gradient(circle at 30% 30%, #63b3ed, #1e4e8c);
+            color: #fff7d6;
         }
 
         .bg-shamcash {
@@ -447,6 +466,15 @@
             <a href="https://www.snapchat.com/add/dr.waleed500" target="_blank" class="btn-3d bg-snapchat">
                 <div class="btn-icon"><i class="fab fa-snapchat"></i></div>
                 <span class="btn-text">سناب شات</span>
+            </a>
+
+            <!-- موقع العيادة على الخريطة -->
+            <a href="https://maps.app.goo.gl/cEuX9hHKDrtfQ1aN7" target="_blank" rel="noopener noreferrer" class="btn-3d bg-location">
+                <div class="btn-icon"><i class="fas fa-location-dot"></i></div>
+                <div class="btn-text">
+                    <span>موقع العيادة</span>
+                    <span class="btn-subtext">Google Maps</span>
+                </div>
             </a>
 
             <!-- زر شام كاش -->
