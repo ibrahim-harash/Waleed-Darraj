@@ -280,16 +280,6 @@
             color: #000;
         }
 
-        .bg-location {
-            background: linear-gradient(180deg, #2b6cb0 0%, #1a365d 62%, #0d1b2a 100%);
-            color: #fff;
-            border-color: #f0c85a;
-        }
-        .bg-location .btn-icon {
-            background: radial-gradient(circle at 30% 30%, #63b3ed, #1e4e8c);
-            color: #fff7d6;
-        }
-
         .bg-shamcash {
             background: linear-gradient(180deg, #e6c25a 0%, #b8860b 65%, #7a5604 100%);
             color: #111;
@@ -301,6 +291,16 @@
         .bg-shamcash .btn-icon {
             background: radial-gradient(circle at 30% 30%, #fff0a8, #c59b27);
             color: #000;
+        }
+
+        .bg-location {
+            background: linear-gradient(180deg, #2b6cb0 0%, #1a365d 62%, #0d1b2a 100%);
+            color: #fff;
+            border-color: #f0c85a;
+        }
+        .bg-location .btn-icon {
+            background: radial-gradient(circle at 30% 30%, #63b3ed, #1e4e8c);
+            color: #fff7d6;
         }
 
         /* ================= النوافذ المنبثقة (شام كاش + الموقع) ================= */
@@ -372,7 +372,6 @@
             margin-bottom: 18px;
         }
 
-        /* تفاصيل عنوان العيادة */
         .address-box {
             background: rgba(212, 175, 55, 0.08);
             border: 1px solid rgba(212, 175, 55, 0.35);
@@ -509,7 +508,13 @@
                 <span class="btn-text">سناب شات</span>
             </a>
 
-            <!-- زر موقع العيادة (يفتح نافذة العنوان بالتفصيل + الخريطة) -->
+            <!-- زر شام كاش -->
+            <button type="button" onclick="openModal('shamcash-modal')" class="btn-3d bg-shamcash">
+                <div class="btn-icon"><i class="fas fa-wallet"></i></div>
+                <span class="btn-text">شام كاش</span>
+            </button>
+
+            <!-- زر موقع العيادة (آخر شي) -->
             <button type="button" onclick="openModal('location-modal')" class="btn-3d bg-location">
                 <div class="btn-icon"><i class="fas fa-location-dot"></i></div>
                 <div class="btn-text">
@@ -517,15 +522,24 @@
                     <span class="btn-subtext">دمشق - أبو رمانة</span>
                 </div>
             </button>
-
-            <!-- زر شام كاش -->
-            <button type="button" onclick="openModal('shamcash-modal')" class="btn-3d bg-shamcash">
-                <div class="btn-icon"><i class="fas fa-wallet"></i></div>
-                <span class="btn-text">شام كاش</span>
-            </button>
         </div>
 
         <div class="footer-note">للتواصل والحجز والاستفسارات</div>
+    </div>
+
+    <!-- نافذة باركود شام كاش -->
+    <div id="shamcash-modal" class="modal-overlay" onclick="closeOnBackdrop(event, 'shamcash-modal')">
+        <div class="modal-card">
+            <button type="button" class="close-modal" onclick="closeModal('shamcash-modal')" aria-label="إغلاق">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="modal-title">الدفع عن طريق شام كاش</div>
+            <img src="qr3.jpg" alt="باركود شام كاش" class="modal-qr">
+            <a href="qr3.jpg" download="qr3.jpg" class="modal-download-btn">
+                <i class="fas fa-download"></i>
+                <span>تنزيل الصورة</span>
+            </a>
+        </div>
     </div>
 
     <!-- نافذة موقع العيادة بالتفصيل -->
@@ -550,21 +564,6 @@
             <a href="https://maps.app.goo.gl/fUiDcEvHH4e92Hdp8" target="_blank" rel="noopener noreferrer" class="modal-map-btn">
                 <i class="fas fa-map-location-dot"></i>
                 <span>فتح الموقع على Google Maps</span>
-            </a>
-        </div>
-    </div>
-
-    <!-- نافذة باركود شام كاش -->
-    <div id="shamcash-modal" class="modal-overlay" onclick="closeOnBackdrop(event, 'shamcash-modal')">
-        <div class="modal-card">
-            <button type="button" class="close-modal" onclick="closeModal('shamcash-modal')" aria-label="إغلاق">
-                <i class="fas fa-times"></i>
-            </button>
-            <div class="modal-title">الدفع عن طريق شام كاش</div>
-            <img src="qr3.jpg" alt="باركود شام كاش" class="modal-qr">
-            <a href="qr3.jpg" download="qr3.jpg" class="modal-download-btn">
-                <i class="fas fa-download"></i>
-                <span>تنزيل الصورة</span>
             </a>
         </div>
     </div>
