@@ -280,7 +280,6 @@
             color: #000;
         }
 
-        /* زر الموقع الفخم (أزرق ملكي/زمردي مع لمسة ذهبية) */
         .bg-location {
             background: linear-gradient(180deg, #2b6cb0 0%, #1a365d 62%, #0d1b2a 100%);
             color: #fff;
@@ -304,7 +303,7 @@
             color: #000;
         }
 
-        /* ================= نافذة باركود شام كاش المنبثقة ================= */
+        /* ================= النوافذ المنبثقة (شام كاش + الموقع) ================= */
         .modal-overlay {
             position: fixed;
             inset: 0;
@@ -324,7 +323,7 @@
         .modal-card {
             position: relative;
             width: 100%;
-            max-width: 360px;
+            max-width: 380px;
             background: linear-gradient(145deg, #1b1507, #0c0c0c);
             border: 2px solid var(--gold-main);
             border-radius: 26px;
@@ -373,6 +372,31 @@
             margin-bottom: 18px;
         }
 
+        /* تفاصيل عنوان العيادة */
+        .address-box {
+            background: rgba(212, 175, 55, 0.08);
+            border: 1px solid rgba(212, 175, 55, 0.35);
+            border-radius: 18px;
+            padding: 16px 14px;
+            margin-bottom: 18px;
+            text-align: center;
+            line-height: 1.85;
+            font-size: 15px;
+            color: #f7f0d6;
+        }
+
+        .address-box strong {
+            color: var(--gold-light);
+            font-weight: 800;
+        }
+
+        .address-divider {
+            height: 1px;
+            width: 60%;
+            background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.5), transparent);
+            margin: 10px auto;
+        }
+
         .modal-download-btn {
             width: 100%;
             display: flex;
@@ -387,6 +411,23 @@
             padding: 13px 16px;
             border-radius: 18px;
             border: 1.5px solid #fff3b0;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+        }
+
+        .modal-map-btn {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            background: linear-gradient(180deg, #3b82f6 0%, #1d4ed8 100%);
+            color: #fff;
+            text-decoration: none;
+            font-size: 17px;
+            font-weight: 800;
+            padding: 13px 16px;
+            border-radius: 18px;
+            border: 1.5px solid #93c5fd;
             box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
         }
 
@@ -468,17 +509,17 @@
                 <span class="btn-text">سناب شات</span>
             </a>
 
-            <!-- موقع العيادة على الخريطة -->
-            <a href="https://maps.app.goo.gl/cEuX9hHKDrtfQ1aN7" target="_blank" rel="noopener noreferrer" class="btn-3d bg-location">
+            <!-- زر موقع العيادة (يفتح نافذة العنوان بالتفصيل + الخريطة) -->
+            <button type="button" onclick="openModal('location-modal')" class="btn-3d bg-location">
                 <div class="btn-icon"><i class="fas fa-location-dot"></i></div>
                 <div class="btn-text">
                     <span>موقع العيادة</span>
-                    <span class="btn-subtext">Google Maps</span>
+                    <span class="btn-subtext">دمشق - أبو رمانة</span>
                 </div>
-            </a>
+            </button>
 
             <!-- زر شام كاش -->
-            <button type="button" onclick="openShamCashModal()" class="btn-3d bg-shamcash">
+            <button type="button" onclick="openModal('shamcash-modal')" class="btn-3d bg-shamcash">
                 <div class="btn-icon"><i class="fas fa-wallet"></i></div>
                 <span class="btn-text">شام كاش</span>
             </button>
@@ -487,10 +528,36 @@
         <div class="footer-note">للتواصل والحجز والاستفسارات</div>
     </div>
 
-    <!-- نافذة باركود شام كاش -->
-    <div id="shamcash-modal" class="modal-overlay" onclick="closeOnBackdrop(event)">
+    <!-- نافذة موقع العيادة بالتفصيل -->
+    <div id="location-modal" class="modal-overlay" onclick="closeOnBackdrop(event, 'location-modal')">
         <div class="modal-card">
-            <button type="button" class="close-modal" onclick="closeShamCashModal()" aria-label="إغلاق">
+            <button type="button" class="close-modal" onclick="closeModal('location-modal')" aria-label="إغلاق">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="modal-title"><i class="fas fa-location-dot"></i> موقع العيادة</div>
+            <div class="address-box">
+                <strong>دمشق — أبو رمانة - الروضة</strong><br>
+                شارع زهير بن أبي سلمى<br>
+                (طريق النهر من دوار الروضة باتجاه دوار نوري باشا)<br>
+                قبل دوار نوري باشا<br>
+                جانب مكتب المارديني للعقارات<br>
+                <div class="address-divider"></div>
+                فوق مركز ڤيرا (Vera)<br>
+                طابق أرضي
+                <div class="address-divider"></div>
+                <strong>د. وليد دراج</strong>
+            </div>
+            <a href="https://maps.app.goo.gl/fUiDcEvHH4e92Hdp8" target="_blank" rel="noopener noreferrer" class="modal-map-btn">
+                <i class="fas fa-map-location-dot"></i>
+                <span>فتح الموقع على Google Maps</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- نافذة باركود شام كاش -->
+    <div id="shamcash-modal" class="modal-overlay" onclick="closeOnBackdrop(event, 'shamcash-modal')">
+        <div class="modal-card">
+            <button type="button" class="close-modal" onclick="closeModal('shamcash-modal')" aria-label="إغلاق">
                 <i class="fas fa-times"></i>
             </button>
             <div class="modal-title">الدفع عن طريق شام كاش</div>
@@ -508,17 +575,17 @@
             splash.classList.add('hide');
         }, 1500);
 
-        function openShamCashModal() {
-            document.getElementById('shamcash-modal').classList.add('show');
+        function openModal(id) {
+            document.getElementById(id).classList.add('show');
         }
 
-        function closeShamCashModal() {
-            document.getElementById('shamcash-modal').classList.remove('show');
+        function closeModal(id) {
+            document.getElementById(id).classList.remove('show');
         }
 
-        function closeOnBackdrop(event) {
-            if (event.target.id === 'shamcash-modal') {
-                closeShamCashModal();
+        function closeOnBackdrop(event, id) {
+            if (event.target.id === id) {
+                closeModal(id);
             }
         }
     </script>
